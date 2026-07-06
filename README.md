@@ -173,6 +173,10 @@ The `.gitignore` file is configured to protect these artifacts before the first 
 - Joblib
 - Folium
 
+<img width="997" height="633" alt="Screenshot 2026-06-25 063826" src="https://github.com/user-attachments/assets/c7f97b11-3bdc-44ca-b1db-5d49c3b5b818" />
+
+<img width="1662" height="867" alt="Screenshot 2026-06-25 070146" src="https://github.com/user-attachments/assets/2e53191d-64bf-4ee4-aaa8-3139d5f5a32f" />
+
 ## Notes
 
 The CO2 values shown by the application are model-estimated values from traffic records. They should not be interpreted as direct sensor measurements unless the source data and model documentation prove otherwise.
