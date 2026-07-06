@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="page-header">
+    <h1>Analytics Dashboard</h1>
+    <p>Traffic performance and estimated-emission patterns.</p>
+</div>
+
+<div class="analytics-grid">
+    <div class="chart-box">
+        <h2>Top Cities by Estimated CO₂</h2>
+        <div class="analytics-chart">
+            <canvas id="cityChart"></canvas>
+        </div>
+    </div>
+
+    <div class="chart-box">
+        <h2>Top Streets by Delay</h2>
+        <div class="analytics-chart">
+            <canvas id="streetChart"></canvas>
+        </div>
+    </div>
+</div>
+
+<div class="chart-box">
+    <div class="analytics-section-heading">
+        <div>
+            <span class="analytics-eyebrow">TRAFFIC CONDITIONS</span>
+            <h2>Congestion Distribution</h2>
+        </div>
+        <p>Share of traffic records by congestion level.</p>
+    </div>
+
+    <div class="congestion-overview">
+        <div class="congestion-chart-wrap">
+            <canvas id="levelChart"></canvas>
+        </div>
+        <div
+            id="congestionLegend"
+            class="congestion-legend"
+            aria-label="Congestion distribution details">
+        </div>
+    </div>
+</div>
+
+<div class="chart-box">
+    <h2>Traffic CO₂ Emission Map</h2>
+    <iframe
+        src="/map"
+        width="100%"
+        height="600"
+        title="Traffic CO2 emission map">
+    </iframe>
+</div>
+
+<script src="{{ url_for('static', filename='js/analytics.js') }}"></script>
+
+{% endblock %}

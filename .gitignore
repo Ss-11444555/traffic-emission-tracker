@@ -1,0 +1,31 @@
+.venv/
+__pycache__/
+*.py[cod]
+
+# Local environment and secrets
+.env
+.env.*
+
+# Real/private project data
+data/*.csv
+data/*.xlsx
+data/*.xls
+data/*.parquet
+data/*.json
+!data/.gitkeep
+
+# Trained models and generated model artifacts
+model/*.pkl
+model/**/*.pkl
+model/*.joblib
+model/**/*.joblib
+!model/.gitkeep
+!model/old/.gitkeep
+
+# Generated reports and map/chart outputs
+traffic_report.pdf
+maps/*.html
+charts/*.json
+
+# Local notebooks/checkpoints
+.ipynb_checkpoints/

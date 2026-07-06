@@ -1,0 +1,165 @@
+.prediction-card,
+.result-card,
+.gauge-card,
+.recommendation-card,
+.table-card {
+    margin-top: 12px;
+    padding: 22px;
+    border-radius: 8px;
+}
+
+.prediction-card h2,
+.result-card h2,
+.gauge-card h2,
+.recommendation-card h2,
+.table-card h2 {
+    margin-bottom: 16px;
+    font-size: 15px;
+}
+
+.prediction-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 7px;
+    color: #a9bbc8;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.predict-btn,
+.report-btn {
+    margin-top: 20px;
+    background: linear-gradient(90deg, #1180c5, #22a2e8);
+}
+
+.result-card {
+    text-align: center;
+}
+
+.result-card h1 {
+    color: var(--green);
+    font-size: 52px;
+    transition: color 180ms ease;
+}
+
+.result-card p,
+.recommendation-card p {
+    color: var(--muted);
+}
+
+.result-card.impact-low h1,
+.result-card .impact-low,
+.gauge-card.impact-low #gaugeValue {
+    color: var(--green);
+}
+
+.result-card.impact-moderate h1,
+.result-card .impact-moderate,
+.gauge-card.impact-moderate #gaugeValue {
+    color: var(--yellow);
+}
+
+.result-card.impact-high h1,
+.result-card .impact-high,
+.gauge-card.impact-high #gaugeValue {
+    color: var(--red);
+}
+
+.result-card.impact-low {
+    border-color: rgba(123, 221, 54, 0.35);
+}
+
+.result-card.impact-moderate {
+    border-color: rgba(255, 191, 47, 0.4);
+}
+
+.result-card.impact-high {
+    border-color: rgba(255, 75, 75, 0.45);
+}
+
+.gauge-card {
+    text-align: center;
+}
+
+.gauge {
+    display: grid;
+    width: 190px;
+    height: 190px;
+    margin: 20px auto 0;
+    place-items: center;
+    border-radius: 50%;
+    background:
+        conic-gradient(
+            var(--green) 0 35%,
+            var(--yellow) 35% 68%,
+            var(--red) 68% 100%
+        );
+    box-shadow: 0 0 28px rgba(45, 168, 255, 0.12);
+}
+
+#gaugeValue {
+    display: grid;
+    width: 135px;
+    height: 135px;
+    place-items: center;
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 27px;
+    font-weight: 800;
+    transition:
+        color 180ms ease,
+        box-shadow 180ms ease;
+}
+
+.gauge-card.impact-low #gaugeValue {
+    box-shadow: 0 0 24px rgba(123, 221, 54, 0.18);
+}
+
+.gauge-card.impact-moderate #gaugeValue {
+    box-shadow: 0 0 24px rgba(255, 191, 47, 0.2);
+}
+
+.gauge-card.impact-high #gaugeValue {
+    box-shadow: 0 0 24px rgba(255, 75, 75, 0.24);
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th,
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(103, 139, 163, 0.16);
+    text-align: center;
+}
+
+th {
+    color: #8ca2b5;
+    font-size: 10px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+td {
+    color: #d8e4ec;
+    font-size: 12px;
+}
+
+@media (max-width: 640px) {
+    .prediction-grid {
+        grid-template-columns: 1fr;
+    }
+}

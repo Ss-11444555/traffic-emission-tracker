@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Traffic Carbon Emission Dashboard{% endblock %}</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/style.css') }}">
+
+    {% block styles %}{% endblock %}
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="logo-section">
+        <img
+            src="{{ url_for('static', filename='images/logo.svg') }}"
+            alt="Traffic Emission Tracker logo"
+            class="logo">
+
+        <div>
+            <h2>CarbonTrack</h2>
+            <p>Traffic intelligence</p>
+        </div>
+    </div>
+
+    <nav class="sidebar-nav" aria-label="Main navigation">
+        <a
+            href="/"
+            class="{{ 'active' if request.path == '/' else '' }}">
+            <span class="nav-icon">⌂</span>
+            <span>Overview</span>
+        </a>
+        <a
+            href="/analytics"
+            class="{{ 'active' if request.path == '/analytics' else '' }}">
+            <span class="nav-icon">▥</span>
+            <span>Traffic Analytics</span>
+        </a>
+        <a
+            href="/prediction"
+            class="{{ 'active' if request.path == '/prediction' else '' }}">
+            <span class="nav-icon">⌁</span>
+            <span>Emission Prediction</span>
+        </a>
+    </nav>
+
+    <div class="sidebar-spacer"></div>
+
+    <div class="eco-note">
+        <span class="eco-note-icon">CO₂</span>
+        <strong>Cleaner traffic</strong>
+        <p>Data-driven decisions for lower urban emissions.</p>
+    </div>
+
+    <button
+        id="darkModeBtn"
+        class="theme-button"
+        type="button"
+        aria-pressed="true">
+        ◐ Display theme
+    </button>
+</aside>
+
+<main class="main">
+    <header class="navbar">
+        <div class="brand-title">
+            <h1>
+                Traffic <span>Carbon Emission</span> Dashboard
+            </h1>
+            <p>AI-based emission estimation from traffic data</p>
+        </div>
+
+        <div class="top-info">
+            <div id="clock"></div>
+        </div>
+    </header>
+
+    {% block content %}{% endblock %}
+
+</main>
+
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+
+</body>
+</html>

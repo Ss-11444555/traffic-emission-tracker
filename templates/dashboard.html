@@ -1,0 +1,256 @@
+{% extends "base.html" %}
+
+{% block styles %}
+<link
+    rel="stylesheet"
+    href="{{ url_for('static', filename='css/dashboard.css') }}">
+{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-layout">
+    <aside class="filter-panel">
+        <div class="panel-heading">
+            <span>FILTERS</span>
+            <span class="filter-symbol">⌘</span>
+        </div>
+
+        <div class="filter-box">
+            <label for="cityFilter">Select city</label>
+            <select id="cityFilter">
+                <option value="">All cities</option>
+                {% for city in cities %}
+                <option value="{{ city }}">{{ city }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-box">
+            <label for="dayFilter">Day</label>
+            <select id="dayFilter">
+                <option value="">All days</option>
+                <option value="0">Monday</option>
+                <option value="1">Tuesday</option>
+                <option value="2">Wednesday</option>
+                <option value="3">Thursday</option>
+                <option value="4">Friday</option>
+                <option value="5">Saturday</option>
+                <option value="6">Sunday</option>
+            </select>
+        </div>
+
+        <div class="filter-box">
+            <label for="hourFilter">Hour</label>
+            <input
+                type="number"
+                id="hourFilter"
+                min="0"
+                max="23"
+                placeholder="0–23">
+        </div>
+
+        <div class="filter-box">
+            <label for="dashboardSearch">City or street</label>
+            <input
+                type="search"
+                id="dashboardSearch"
+                placeholder="Search..."
+                aria-label="Search by city or street">
+        </div>
+
+        <button id="applyBtn" type="button">⌕ Apply filters</button>
+
+        <p
+            id="filterMessage"
+            class="filter-message"
+            role="status"
+            aria-live="polite"></p>
+
+    </aside>
+
+    <section class="dashboard-content">
+        <div class="cards">
+            <article class="card card-blue">
+                <div class="card-top">
+                    <div>
+                        <span class="eyebrow">AVERAGE DELAY</span>
+                        <h2 id="avgDelay">{{ avg_delay }} sec</h2>
+                    </div>
+                    <span class="metric-icon">◷</span>
+                </div>
+                <p class="metric-note">Traffic waiting time</p>
+            </article>
+
+            <article class="card card-green">
+                <div class="card-top">
+                    <div>
+                        <span class="eyebrow">AVERAGE SPEED</span>
+                        <h2 id="avgSpeed">{{ avg_speed }} km/h</h2>
+                    </div>
+                    <span class="metric-icon">➤</span>
+                </div>
+                <p class="metric-note">Current traffic flow</p>
+            </article>
+
+            <article class="card card-yellow">
+                <div class="card-top">
+                    <div>
+                        <span class="eyebrow">ESTIMATED CO₂</span>
+                        <h2 id="avgCO2">{{ avg_co2 }}</h2>
+                    </div>
+                    <span class="metric-icon">CO₂</span>
+                </div>
+                <p class="metric-note">Average emission score</p>
+            </article>
+
+            <article class="card card-red">
+                <div class="card-top">
+                    <div>
+                        <span class="eyebrow">HIGHEST IMPACT AREA</span>
+                        <h2 id="topCity">{{ top_city }}</h2>
+                    </div>
+                    <span class="metric-icon">●</span>
+                </div>
+                <p class="metric-note">Priority monitoring area</p>
+            </article>
+        </div>
+
+        <div class="charts-grid">
+            <article class="chart-box">
+                <div class="chart-title">
+                    <div>
+                        <span class="eyebrow">EMISSION ANALYSIS</span>
+                        <h2>Top Cities by Estimated CO₂</h2>
+                    </div>
+                    <span class="live-pill">● Historical data</span>
+                </div>
+                <div class="chart-canvas">
+                    <canvas id="cityChart"></canvas>
+                </div>
+            </article>
+
+            <article class="chart-box">
+                <div class="chart-title">
+                    <div>
+                        <span class="eyebrow">TRAFFIC ANALYSIS</span>
+                        <h2>Top Streets by Delay</h2>
+                    </div>
+                </div>
+                <div class="chart-canvas">
+                    <canvas id="streetChart"></canvas>
+                </div>
+            </article>
+        </div>
+
+        <div class="analysis-grid">
+            <article class="chart-box heatmap-box">
+                <div class="chart-title">
+                    <div>
+                        <span class="eyebrow">CONGESTION PATTERN</span>
+                        <h2>Delay Heatmap</h2>
+                    </div>
+                </div>
+                <p class="panel-description">
+                    Average delay by weekday and hour. Brighter cells indicate
+                    heavier congestion.
+                </p>
+                <div class="heatmap-container">
+                    <canvas
+                        id="heatChart"
+                        aria-label="Traffic congestion heatmap"
+                        role="img"></canvas>
+                    <div
+                        id="heatmapTooltip"
+                        class="heatmap-tooltip"
+                        hidden></div>
+                </div>
+            </article>
+
+            <article class="insight-panel">
+                <span class="eyebrow">ENVIRONMENTAL INSIGHT</span>
+                <h2>Traffic Impact Summary</h2>
+
+                <div class="insight-row">
+                    <span class="insight-icon green">◷</span>
+                    <div>
+                        <small>Peak period from average delay</small>
+                        <strong id="peakPeriod">{{ peak_period }}</strong>
+                    </div>
+                </div>
+
+                <div class="insight-row">
+                    <span class="insight-icon red">⌖</span>
+                    <div>
+                        <small>Highest estimated-emission city</small>
+                        <strong>{{ top_city }}</strong>
+                    </div>
+                </div>
+
+                <div class="insight-row">
+                    <span class="insight-icon yellow">CO₂</span>
+                    <div>
+                        <small>Average formula-based emission score</small>
+                        <strong>{{ avg_co2 }}</strong>
+                    </div>
+                </div>
+
+                <a class="prediction-link" href="/prediction">
+                    Run emission prediction →
+                </a>
+            </article>
+        </div>
+
+        <article class="chart-box map-panel">
+            <div class="chart-title">
+                <div>
+                    <span class="eyebrow">GEOSPATIAL VIEW</span>
+                    <h2>Traffic CO₂ Emission Map</h2>
+                </div>
+                <span class="map-legend">
+                    <i class="low"></i> Low
+                    <i class="high"></i> High
+                </span>
+            </div>
+            <p class="panel-description">
+                Street-level historical estimates based on matched traffic
+                records and coordinates—not live sensor readings.
+            </p>
+            <iframe
+                src="/map"
+                title="Traffic emission map"
+                loading="lazy"></iframe>
+        </article>
+
+    </section>
+</div>
+
+<script>
+    Chart.defaults.color = "#9bb0bf";
+    Chart.defaults.borderColor = "rgba(103, 139, 163, 0.16)";
+    Chart.defaults.font.family =
+        'Inter, system-ui, -apple-system, "Segoe UI", sans-serif';
+    Chart.defaults.plugins.legend.display = false;
+    Chart.defaults.datasets.bar.borderRadius = 5;
+    Chart.defaults.datasets.bar.borderWidth = 1;
+    Chart.defaults.datasets.bar.maxBarThickness = 42;
+    Chart.defaults.datasets.bar.backgroundColor = context => {
+        const cityPalette = [
+            "#7bdd36", "#66d044", "#50c250", "#39b55f",
+            "#28a66f", "#239783", "#27889b", "#3279b4"
+        ];
+        const streetPalette = [
+            "#ff4b4b", "#ff653d", "#ff7d35", "#ff9631",
+            "#ffaf2e", "#ffc52f", "#d4cf38", "#8ed34b",
+            "#54c66c", "#2eae8b"
+        ];
+        const palette = context.chart.canvas.id === "streetChart"
+            ? streetPalette
+            : cityPalette;
+        return palette[context.dataIndex % palette.length];
+    };
+    Chart.defaults.datasets.bar.borderColor =
+        "rgba(255, 255, 255, 0.12)";
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+
+{% endblock %}

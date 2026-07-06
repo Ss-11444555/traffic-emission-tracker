@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-labelledby="title">
+  <title id="title">Traffic Emission Tracker</title>
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+  <circle cx="60" cy="60" r="56" fill="url(#background)"/>
+  <path d="M48 96 55 24h10l7 72H48Z" fill="#f8fafc"/>
+  <path d="M59 30h2v13h-2zm0 22h2v13h-2zm0 22h2v13h-2z" fill="#1e3a5f"/>
+  <path d="M22 70c8-19 18-28 31-29l-2 18C41 59 31 63 22 70Zm76 0C90 51 80 42 67 41l2 18c10 0 20 4 29 11Z" fill="#dcfce7"/>
+</svg>
