@@ -27,10 +27,8 @@ The project focuses on understanding how traffic congestion contributes to estim
 
 The application expects local traffic datasets under the `data/` directory:
 
-- `data/traffic_emission_final.csv`
-- `data/street_locations.csv`
 
-These files are not committed to GitHub because they contain real project data. A user running the app must place the approved local copies in the same paths.
+These files are not committed to GitHub because they contain real paid data. A user running the app must place the approved local copies in the same paths.
 
 ### 3. Data Understanding
 
@@ -117,52 +115,7 @@ traffic-emission-tracker/
 └── charts/                 # Generated chart JSON files, ignored by Git
 ```
 
-## Setup
 
-Create and activate a virtual environment:
-
-```powershell
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-```
-
-Install dependencies:
-
-```powershell
-pip install -r requirements.txt
-```
-
-Add the required local artifacts:
-
-```text
-data/traffic_emission_final.csv
-data/street_locations.csv
-model/traffic_emission_model.pkl
-```
-
-Run the app:
-
-```powershell
-python app.py
-```
-
-Open the local Flask URL shown in the terminal, usually:
-
-```text
-http://127.0.0.1:5000
-```
-
-## Data Privacy
-
-Do not commit:
-
-- Real CSV, Excel, Parquet, or JSON datasets.
-- Trained model binaries.
-- Generated traffic reports.
-- Generated map or chart outputs that expose source data.
-- Local environment files or secrets.
-
-The `.gitignore` file is configured to protect these artifacts before the first Git commit.
 
 ## Main Dependencies
 
